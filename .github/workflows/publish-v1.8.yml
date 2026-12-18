@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.repository == 'ben829475/IslandHub' && github.event.before == '169ac194b9fec868941f096bbab4257630647095'
+    if: github.repository == 'ben829475/IslandHub' && github.event.before == 'f84cfed0ab4a7557262b9d2340aafd4ddda61661'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -21,12 +21,15 @@ jobs:
           SOURCE: 169ac194b9fec868941f096bbab4257630647095
         run: |
           set -euo pipefail
-          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$SOURCE"
-          tags=$(git ls-remote --tags "https://github.com/$GH_REPO.git" refs/tags/v1.8)
-          test -z "$tags"
-          for file in IslandHub-1.8.apk RELEASE.md; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/release/$file?ref=$GITHUB_SHA" > "$file"
-          done
+          echo 'Checking the source commit and release tag'
+          remote="https://github.com/$GH_REPO.git"
+          refs=$(git ls-remote "$remote" refs/heads/main refs/tags/v1.8)
+          test "$refs" = "$SOURCE"$'\trefs/heads/main'
+          echo 'Reading the exact APK and notes from the release commit'
+          git init --quiet
+          git fetch --quiet --no-tags --depth=1 "$remote" "$GITHUB_SHA"
+          git show "$GITHUB_SHA:release/IslandHub-1.8.apk" > IslandHub-1.8.apk
+          git show "$GITHUB_SHA:release/RELEASE.md" > RELEASE.md
           echo 'c9f79a3c1e469f83f085e123ec35e5535a0814ac0beeaf0433981087a85c2bfd  IslandHub-1.8.apk' | sha256sum --check -
           gh release create v1.8 IslandHub-1.8.apk --repo "$GH_REPO" --target "$SOURCE" --latest --title '浮岛 IslandHub v1.8' --notes-file RELEASE.md
           gh release view v1.8 --repo "$GH_REPO" --json url,isDraft,isPrerelease,assets
