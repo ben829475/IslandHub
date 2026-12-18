@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1320" height="384" viewBox="0 0 1320 384" role="img" aria-labelledby="title desc">
+  <title id="title">浮岛 · IslandHub</title>
+  <desc id="desc">时钟与三合一圆环、音乐控制、自动下拉通知示意图。A clock with the status ring, playback controls, and a sample drop-down notification.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0.76" y2="1">
+      <stop stop-color="#83e2c1"/>
+      <stop offset="1" stop-color="#357981"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="1" x2="0.94" y2="0.15">
+      <stop stop-color="#17424b"/>
+      <stop offset="1" stop-color="#287672"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#adc4bf"/>
+      <stop offset="1" stop-color="#375552"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="1320" height="384" rx="32"/>
+    </clipPath>
+    <clipPath id="display">
+      <rect x="-190" y="8" width="380" height="600" rx="38"/>
+    </clipPath>
+    <g id="phone">
+      <rect x="-198" y="0" width="396" height="620" rx="46" fill="#070f12" stroke="url(#rim)" stroke-width="2"/>
+      <g clip-path="url(#display)">
+        <rect x="-190" y="8" width="380" height="380" fill="url(#sky)"/>
+        <circle cx="-104" cy="171" r="29" fill="#daffdc" opacity=".78"/>
+        <path d="M-200 236Q-58 201 22 136T200 80V320H-200Z" fill="#368c84"/>
+        <path d="M-200 253C-50 207 28 258 95 172Q147 112 200 119V320H-200Z" fill="url(#ridge)"/>
+        <path d="M-200 214C-42 142 18 324 200 203V320H-200Z" fill="#133e43"/>
+      </g>
+    </g>
+    <!-- Battery arc starts at 150 degrees. Five cellular dots follow the lower arc. -->
+    <g id="ring" fill="#fafcff">
+      <g fill="none" stroke="#fafcff" stroke-width="8.5" stroke-linecap="round">
+        <path d="M11.46 72.25A44.5 44.5 0 1 1 88.54 72.25" opacity=".28"/>
+        <path d="M11.46 72.25A44.5 44.5 0 0 1 88.54 27.75"/>
+        <path d="M26.36 45.53A30 30 0 0 1 73.64 45.53M38.18 54.76A15 15 0 0 1 61.82 54.76" stroke-width="7"/>
+      </g>
+      <circle cx="50" cy="64" r="4.9"/>
+      <circle cx="21.4" cy="84.09" r="4.6"/>
+      <circle cx="34.78" cy="91.82" r="4.6"/>
+      <circle cx="50" cy="94.5" r="4.6"/>
+      <circle cx="65.22" cy="91.82" r="4.6"/>
+      <circle cx="78.6" cy="84.09" r="4.6" opacity=".28"/>
+    </g>
+    <g id="clock">
+      <rect x="-122" y="20" width="244" height="58" rx="29" fill="#000" stroke="#303435"/>
+      <use xlink:href="#ring" transform="translate(-20 29) scale(.4)"/>
+      <text x="-69" y="58" font-size="25" fill="#fafcff">14:55</text>
+      <text x="69" y="57" font-size="23" fill="#71f1cb">06/18</text>
+    </g>
+    <path id="next" fill="#fafcff" d="M-9-9 5 0-9 9ZM5-9H9V9H5Z"/>
+  </defs>
+  <g clip-path="url(#frame)" text-anchor="middle" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-weight="600">
+    <rect width="1320" height="384" fill="#102320"/>
+    <g font-size="28" fill="#f4fffb">
+      <text x="232" y="46">时钟与圆环</text>
+      <text x="660" y="46">音乐控制</text>
+      <text x="1088" y="46">通知自动下拉</text>
+    </g>
+    <g font-size="21" font-weight="400" fill="#a2d8cb">
+      <text x="232" y="78">Clock and status ring</text>
+      <text x="660" y="78">Media controls</text>
+      <text x="1088" y="78">Drop-down preview</text>
+    </g>
+    <g transform="translate(232 108)">
+      <use xlink:href="#phone"/>
+      <use xlink:href="#clock"/>
+    </g>
+    <g transform="translate(660 108)">
+      <use xlink:href="#phone"/>
+      <rect x="-172" y="20" width="344" height="58" rx="29" fill="#000" stroke="#303435"/>
+      <text x="-94" y="57" font-size="22" fill="#fafcff">Sea Breeze</text>
+      <use xlink:href="#ring" transform="translate(-20 29) scale(.4)"/>
+      <use xlink:href="#next" transform="translate(50 49) scale(-1 1)"/>
+      <circle cx="94" cy="49" r="19" fill="#71f1cb"/>
+      <path d="M88 41H92V57H88ZM96 41H100V57H96Z" fill="#001612"/>
+      <use xlink:href="#next" transform="translate(138 49)"/>
+    </g>
+    <g transform="translate(1088 108)">
+      <use xlink:href="#phone"/>
+      <use xlink:href="#clock"/>
+      <rect x="-169" y="84" width="338" height="148" rx="31" fill="#030505" stroke="#204238"/>
+      <rect x="-144" y="101" width="34" height="34" rx="9" fill="#71f1cb"/>
+      <path d="M-137 113H-117M-133 108V114M-121 108V114" fill="none" stroke="#00382c" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M-135 120H-129M-125 120H-119M-135 126H-129" stroke="#00382c" stroke-width="3"/>
+      <path d="M121 115L129 121 137 115" fill="none" stroke="#b0c4c1" stroke-width="3" stroke-linecap="round"/>
+      <g text-anchor="start">
+        <text x="-98" y="125" font-size="20" fill="#71f1cb">日历</text>
+        <text x="-144" y="170" font-size="24" fill="#fafcff">午后散步</text>
+        <text x="-144" y="206" font-size="21" font-weight="400" fill="#ccd6d5">15:00 – 15:30</text>
+      </g>
+    </g>
+  </g>
+</svg>
